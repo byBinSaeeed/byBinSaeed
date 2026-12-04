@@ -1,0 +1,13 @@
+﻿الرجوع إلى النسخة الأصلية
+==========================
+1. الإعدادات: Play-byBinSaeed.cmd ← R
+   يرجع darner-settings.txt من آخر نسخة أخذها الخيار A أو B.
+   النسخ نفسها في %LOCALAPPDATA%\darner\darner-settings.txt.before-bybinsaeed-<الوقت>.
+2. البرنامج: هذه الحزمة لا تكتب فوق أي ملف قديم. احذف مجلدها وشغّل darner.exe أو المجلد السابق كما كان.
+   الحفظ وكاش الشيدرز والإعدادات في %LOCALAPPDATA%\darner، ومشتركة بين النسختين.
+3. GHST Trainer: Play-byBinSaeed.cmd ← 0
+   النسخة الاحتياطية لملفات الحفظ في %LOCALAPPDATA%\darner\backups\saves-<الوقت>.zip.
+4. الكود: مجلد source فيه تاريخ git.
+   - الـ commit الأول هو كودك كما أرسلته (bybinsaeed_mine.zip).
+   - git diff HEAD~1 يعرض كل التعديلات، وهي نفسها في SOURCE_CHANGES.patch.
+   - git checkout <أول commit> -- . يرجع الكود الأصلي.

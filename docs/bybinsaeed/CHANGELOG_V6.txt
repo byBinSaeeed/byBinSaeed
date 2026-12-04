@@ -1,0 +1,16 @@
+byBinSaeed V6 - owner branding (black and blue, from V5) made clear on every overlay
+
+What changed (screens only; no change to emulation, shaders, DLSS or frame generation):
+- F1 settings: title BYBINSAEED SETTINGS (from V5). Footer now shows "byBinSaeed v0.1.0-alpha" in bold blue,
+  then "based on Darner (GPL-3.0)" as the upstream credit (replaces "darner <build> git.gtahub.st/...").
+- FPS line (corner): "BYBINSAEED  FPS: 30.0  FG: 60.0". Its box is wider (520 instead of 340 at 100%) to fit.
+- F3 panel: last row is "BYBINSAEED  V0.1.0-ALPHA" in bold blue, under a divider.
+- F2 advisor: first line ends with "|  BYBINSAEED" (from V5).
+- Build label in F3 and the window title: byBinSaeed-v0.1.0-alpha-5fec62b3.
+
+Install: copy byBinSaeed-V6.exe, Install-V6.cmd and scripts\ next to byBinSaeed.exe, close the game,
+run Install-V6.cmd. Works over V1 or V5. Shader preload is carried over (translator unchanged since V1).
+Rollback: delete byBinSaeed.exe and rename the kept byBinSaeed-V1.exe / byBinSaeed-V5.exe back.
+
+Credits: Darner by its original developers (GPL-3.0-or-later); changes by byBinSaeed.
+Not tested on Windows here: checked by the Windows clippy gate (-D warnings) and a release build only.

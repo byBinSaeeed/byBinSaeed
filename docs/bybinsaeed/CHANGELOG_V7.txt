@@ -1,0 +1,19 @@
+byBinSaeed V7 - name in its own case, professional credits, lighting defaults
+
+Screens (no change to emulation or shaders):
+- The name is written byBinSaeed everywhere (F1 title "byBinSaeed Settings", FPS line, F2, F3, build label).
+- F3 panel ends with a credits block: "byBinSaeed  v0.1.0-alpha" (bold blue), then
+  "(c) 2026 byBinSaeed" and "based on Darner - GPL-3.0".
+- F1 footer: "byBinSaeed v0.1.0-alpha   (c) 2026 byBinSaeed   based on Darner - GPL-3.0".
+
+Lighting (Play-byBinSaeed.cmd, S / K / Q write these into darner-settings.txt, with a backup; R puts it back):
+- DARNER_AMBIENT_SPECULAR=1 (F1 > LIGHTING > REFLECTION ESTIMATE ON): reflections whose rays find nothing get an
+  estimate of the scene instead of the bright sky. The F1 menu had saved it empty (off): the blocky glitter on
+  car bodies at dusk and night.
+- DARNER_AMBIENT_AIR=0.75 (F1 > LIGHTING > FOG CAP, was 1): less light scattered by the air, a thinner fog veil.
+- DARNER_AMBIENT=0.8 kept.
+These are expectations from the code, not measured on this PC. Each can be changed in F1 > LIGHTING (restart to apply).
+
+Install: copy byBinSaeed-V7.exe, Install-V7.cmd and scripts\ next to byBinSaeed.exe, close the game,
+run Install-V7.cmd. Works over V1, V5 or V6; shader preload carried over (translator unchanged since V1).
+Checked here: Windows clippy gate (-D warnings) and a release build. Not run on Windows here.

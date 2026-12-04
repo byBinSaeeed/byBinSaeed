@@ -1,0 +1,5 @@
+byBinSaeed V8
+- The credit line reads "(c) 2026 byBinSaeed" only (no personal name), in F1 and F3.
+- Everything else as V7 (see CHANGELOG_V7.txt).
+Install: copy byBinSaeed-V8.exe, Install-V8.cmd and scripts\ next to byBinSaeed.exe, close the game, run Install-V8.cmd.
+Works over V1, V5, V6 or V7; shader preload carried over.

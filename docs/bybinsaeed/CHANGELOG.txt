@@ -1,0 +1,35 @@
+﻿byBinSaeed Optimized V1 (RTX 4070), 2026-12-04
+================================================
+الأساس: كودك المرسل (Darner v2026.12.03.02). نُقلت إليه تعديلات byBinSaeed السابقة، ثم أضيف ما يلي.
+
+تعديلات الكود (Rust)
+- crates/darner-core/src/product.rs (جديد): اسم المنتج والإصدار. --version يطبع "byBinSaeed v0.1.0-alpha (based on Darner ...)".
+- apps/darner/src/main.rs: اسم الأمر byBinSaeed، ونسخته من product.rs. نص المساعدة المترجم (i18n) بقي كما هو.
+- crates/darner-hle/src/modules/lifecycle.rs: عنوان نافذة اللعبة الرئيسية byBinSaeed.
+  DARNER_WINDOW_TITLE=0 يرجع العنوان الأصلي، وأي نص آخر يصبح هو العنوان.
+- crates/darner-gpu/build.rs: لافتة الإصدار byBinSaeed-v0.1.0-alpha[-commit]، وتظهر في F3 والسجلات.
+- crates/darner-gpu/src/host.rs: عنوان نافذة الفحص ونص العداد في شريط العنوان.
+- apps/darner/src/preload_ui.rs، locales/en.json: عنوان نافذة التحميل المسبق ومربع "recommended settings".
+- crates/darner-gpu/src/streamline.rs: سطر توليد الإطارات في السجل يفصل الآن الإطارات المولدة عن المرسومة، ويعرض عدد الإطارات لكل عرض (2.00 تعني أن 2X يعمل). أضيفت الدالة fg_accounting واختبارها، ونفس الإضافة في upscaler-check.
+
+السكربتات والأدوات
+- Play-byBinSaeed.cmd: قائمة واحدة لكل شيء: 1–8، و9/0 للمدرّب، وA/B/R لإعداد RTX 4070.
+- scripts/profile-bybinsaeed.ps1 (جديد): إعداد RTX 4070 Optimized. يطفئ Ray Tracing ويثبّت FG 2X، بعد نسخ الملف الأصلي، ويرجعه بالخيار -Restore.
+- scripts/diagnose-bybinsaeed.ps1: يعرض الآن ما حُفظ في F1، وينبّه عند تفعيل Ray Tracing Hardware.
+- scripts/compare-bybinsaeed.ps1: مقارنة قبل وبعد من السجلات.
+- scripts/trainer-bybinsaeed.ps1: تثبيت GHST Trainer وإزالته.
+- إصلاح: السكربتات fullscreen وplay-rig وwatch-rig وpreload-window وbench وplay-nvidia-framegen كانت تبحث عن عملية باسم darner فقط. صارت تقبل byBinSaeed أيضًا.
+- Build-byBinSaeed.cmd: بناء نسخة MSVC الرسمية. "test" يشغّل البوابات الثلاث قبل البناء.
+
+مود مرفق (اختياري، غير مثبّت افتراضيًا)
+- GHST Trainer v0.4.5 (yrndeen، GPL-3.0-or-later، commit 149759f)، في mods\ghst-trainer مع كوده المصدري وترخيصه.
+
+ما لم يُغيَّر عمدًا
+- أي خوارزمية تصيير أو ذاكرة أو شيدر في المحاكي. السبب في KNOWN_ISSUES.txt، البند 1.
+- قيم المحاكي الافتراضية، وأسماء الحزم والمتغيرات DARNER_*، ومجلد البيانات. بهذا يبقى الحفظ والكاش، ويمكن نقل تحديثات المصدر.
+
+التحقق
+- clippy -D warnings لكامل المشروع لهدف x86_64-pc-windows-msvc: نجح. كان ذلك بـ Rust 1.97، لأن 1.98.1 المثبّت في المشروع لا يمكن تحميله هنا.
+- اختبارات darner-core وformats وpipeline وsimd وxtask على لينكس.
+- بناء byBinSaeed.exe لـ x86_64-pc-windows-gnu.
+- لم يُشغَّل شيء على ويندوز ولا على كرت.
